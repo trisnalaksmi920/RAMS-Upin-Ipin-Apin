@@ -1,83 +1,91 @@
-/* =====================================
-   RAMS - LOGIN & REGISTRATION PAGE
-   ===================================== */
+/* =========================================
+   RAMS - GAYA GLOBAL
+   1. Variabel & dasar
+   2. Halaman login & daftar
+   3. Layout dashboard (sidebar, topbar)
+   4. Komponen (kartu, tombol, tabel, form)
+   5. Responsif
+   ========================================= */
+
+
+/* ===== 1. VARIABEL & DASAR ===== */
+
+:root {
+    --biru: #16365F;
+    --biru-muda: #244C7A;
+    --kuning: #F59E0B;
+    --latar: #F0F3F8;
+    --garis: #E2E8F0;
+    --teks: #1E293B;
+    --abu: #64748B;
+    --hijau: #16834A;
+    --oranye: #A16207;
+    --merah: #DC2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--teks);
+    background: var(--latar);
+}
+
+
+/* ===== 2. HALAMAN LOGIN & DAFTAR ===== */
 
 .rams-auth-body {
     min-height: 100vh;
     padding: 30px 20px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: #F0F3F8;
 }
-
-
-/* MAIN CONTAINER */
 
 .rams-auth-shell {
     width: 100%;
     max-width: 1000px;
     min-height: 620px;
-
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
-
-    background: #FFFFFF;
+    background: #fff;
     border-radius: 18px;
     overflow: hidden;
-
-    box-shadow: 0 12px 40px rgba(22, 54, 95, 0.10);
+    box-shadow: 0 12px 40px rgba(22, 54, 95, 0.1);
 }
 
-
-/* LEFT BANNER */
-
+/* Banner kiri */
 .rams-auth-banner {
-    background: linear-gradient(
-        145deg,
-        #16365F,
-        #244C7A
-    );
-
-    color: #FFFFFF;
-
     padding: 42px;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    color: #fff;
+    background: linear-gradient(145deg, var(--biru), var(--biru-muda));
 }
 
 .rams-auth-brand {
     display: flex;
     align-items: center;
     gap: 12px;
-
     font-size: 21px;
     font-weight: 800;
-    letter-spacing: 1px;
 }
 
 .rams-auth-logo {
     width: 44px;
     height: 44px;
-
-    background: #FDC13C;
-    color: #16365F;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    display: grid;
+    place-items: center;
     border-radius: 10px;
+    background: #FDC13C;
+    color: var(--biru);
     font-size: 25px;
     font-weight: 800;
-}
-
-.rams-auth-banner-content {
-    margin: 60px 0;
 }
 
 .rams-auth-eyebrow {
@@ -88,30 +96,25 @@
 }
 
 .rams-auth-banner-content h1 {
-    font-size: 34px;
-    line-height: 1.3;
-    font-weight: 800;
-
     margin: 18px 0;
+    font-size: 34px;
+    color: #fff;
 }
 
 .rams-auth-banner-content p {
-    color: rgba(255,255,255,0.78);
     font-size: 13px;
     line-height: 1.9;
+    opacity: 0.8;
 }
 
 .rams-auth-footer {
-    color: rgba(255,255,255,0.6);
     font-size: 10px;
+    opacity: 0.6;
 }
 
-
-/* RIGHT SECTION */
-
+/* Form kanan */
 .rams-auth-main {
     padding: 45px;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -122,10 +125,6 @@
     max-width: 390px;
 }
 
-.rams-auth-heading {
-    margin-bottom: 28px;
-}
-
 .rams-auth-label-top {
     color: #B8871B;
     font-size: 10px;
@@ -133,21 +132,21 @@
     letter-spacing: 1.5px;
 }
 
+.rams-auth-heading {
+    margin-bottom: 28px;
+}
+
 .rams-auth-heading h2 {
-    font-size: 25px;
-    font-weight: 800;
-    color: #1B2533;
-
     margin: 9px 0 5px;
+    font-size: 25px;
 }
 
-.rams-auth-heading p {
+.rams-auth-heading p,
+.rams-auth-switch,
+.rams-auth-back {
     font-size: 12px;
-    color: #718096;
+    color: var(--abu);
 }
-
-
-/* FORM INPUT */
 
 .rams-auth-form-group {
     margin-bottom: 18px;
@@ -155,216 +154,60 @@
 
 .rams-auth-form-group label {
     display: block;
-
     margin-bottom: 7px;
-
     font-size: 12px;
     font-weight: 700;
-    color: #26374A;
 }
 
 .rams-auth-form-group input {
     width: 100%;
     height: 45px;
-
     padding: 0 13px;
-
-    background: #FAFBFD;
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--garis);
     border-radius: 8px;
-
-    font-size: 12px;
-    color: #1B2533;
-
-    outline: none;
-    transition: 0.2s;
+    background: #FAFBFD;
 }
-
-.rams-auth-form-group input:focus {
-    border-color: #16365F;
-    background: #FFFFFF;
-
-    box-shadow: 0 0 0 3px rgba(22,54,95,0.08);
-}
-
-.rams-auth-form-group input::placeholder {
-    color: #A0AEC0;
-}
-
-
-/* BUTTON */
 
 .rams-auth-button {
     width: 100%;
     height: 46px;
-
-    margin-top: 5px;
-
-    background: #16365F;
-    color: #FFFFFF;
-
     border: none;
     border-radius: 8px;
-
-    font-size: 13px;
+    background: var(--biru);
+    color: #fff;
     font-weight: 700;
-
-    transition: 0.2s;
+    cursor: pointer;
 }
 
 .rams-auth-button:hover {
     background: #102746;
-    transform: translateY(-1px);
 }
 
-
-/* LINK */
-
-.rams-auth-switch {
+.rams-auth-switch,
+.rams-auth-back {
+    margin-top: 22px;
     text-align: center;
-    margin-top: 23px;
-
-    font-size: 12px;
-    color: #718096;
 }
 
 .rams-auth-switch a {
-    color: #16365F;
+    color: var(--biru);
     font-weight: 800;
 }
 
-.rams-auth-switch a:hover {
-    text-decoration: underline;
-}
-
-.rams-auth-back {
-    text-align: center;
-    margin-top: 22px;
-
-    font-size: 11px;
-    color: #718096;
-}
-
-.rams-auth-back a:hover {
-    color: #16365F;
-}
-
-
-/* LOGIN ERROR */
-
 .rams-auth-alert {
+    margin-bottom: 18px;
+    padding: 11px 13px;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
     background: #FEE2E2;
     color: #B91C1C;
-
-    padding: 11px 13px;
-    margin-bottom: 18px;
-
-    border-radius: 8px;
     font-size: 12px;
-    border: 1px solid #FECACA;
 }
 
 
-/* RESPONSIVE */
+/* ===== 3. LAYOUT DASHBOARD ===== */
 
-@media (max-width: 760px) {
-
-    .rams-auth-shell {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-    }
-
-    .rams-auth-banner {
-        padding: 25px 28px;
-    }
-
-    .rams-auth-banner-content {
-        margin: 30px 0 20px;
-    }
-
-    .rams-auth-banner-content h1 {
-        font-size: 25px;
-    }
-
-    .rams-auth-footer {
-        display: none;
-    }
-
-    .rams-auth-main {
-        padding: 30px 25px;
-    }
-
-}
-
-@media (max-width: 420px) {
-
-    .rams-auth-body {
-        padding: 12px;
-    }
-
-    .rams-auth-main {
-        padding: 25px 18px;
-    }
-
-    .rams-auth-banner-content h1 {
-        font-size: 22px;
-    }
-
-}
-
-
-/* =====================================
-   RAMS - STYLE GLOBAL (DASHBOARD, SIDEBAR,
-   KARTU, TOMBOL, TABEL, FORM, STATUS)
-   ===================================== */
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-:root {
-    --rams-primary: #16365F;
-    --rams-primary-2: #244C7A;
-    --rams-accent: #F59E0B;
-    --rams-bg: #F0F3F8;
-    --rams-surface: #FFFFFF;
-    --rams-border: #E2E8F0;
-    --rams-text: #1E293B;
-    --rams-muted: #64748B;
-    --rams-success: #16834A;
-    --rams-warning: #A16207;
-    --rams-danger: #DC2626;
-    --rams-radius: 14px;
-}
-
-body {
-    margin: 0;
-    font-family: "Plus Jakarta Sans", Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--rams-text);
-    background: var(--rams-bg);
-}
-
-a {
-    color: var(--rams-primary-2);
-}
-
-h1, h2, h3 {
-    margin: 0;
-    color: var(--rams-primary);
-}
-
-
-/* LAYOUT */
-
-.rams-layout {
-    display: flex;
-    min-height: 100vh;
-}
-
+/* Sidebar kiri (tetap di tempat saat scroll) */
 .rams-sidebar {
     position: fixed;
     top: 0;
@@ -373,193 +216,137 @@ h1, h2, h3 {
     width: 260px;
     padding: 24px 18px;
     overflow-y: auto;
-    background: linear-gradient(180deg, #16365F, #1D4270);
-    color: #FFFFFF;
+    background: var(--biru);
+    color: #fff;
     z-index: 100;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s;
 }
 
+/* Bagian kanan digeser selebar sidebar */
 .rams-main-wrapper {
-    flex: 1;
-    min-width: 0;
     margin-left: 260px;
-    display: flex;
-    flex-direction: column;
 }
 
 .rams-content {
-    flex: 1;
-    padding: 28px 32px 40px;
+    padding: 28px 32px;
 }
 
-
-/* BRAND & USER SIDEBAR */
-
-.rams-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #FFFFFF;
-    text-decoration: none;
-    margin-bottom: 24px;
-}
-
-.rams-brand-logo {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--rams-accent);
-    color: var(--rams-primary);
-    font-weight: 800;
-    font-size: 20px;
-}
-
-.rams-brand-text strong {
-    display: block;
-    font-size: 18px;
-    letter-spacing: 1px;
-}
-
-.rams-brand-text small {
-    display: block;
-    font-size: 10.5px;
-    line-height: 1.35;
-    opacity: 0.75;
-}
-
+.rams-brand,
 .rams-sidebar-user {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px;
     margin-bottom: 22px;
+}
+
+.rams-brand {
+    color: #fff;
+    text-decoration: none;
+}
+
+.rams-brand small,
+.rams-sidebar-user small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.rams-brand-logo,
+.rams-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.rams-brand-logo {
+    background: var(--kuning);
+    color: var(--biru);
+}
+
+.rams-avatar {
+    border-radius: 50%;
+    background: #fff;
+    color: var(--biru);
+}
+
+.rams-sidebar-user {
+    padding: 12px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.08);
 }
 
-.rams-sidebar-user strong,
-.rams-sidebar-user small {
-    display: block;
-}
-
-.rams-sidebar-user small {
-    opacity: 0.7;
-    font-size: 12px;
-}
-
-.rams-avatar {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #FFFFFF;
-    color: var(--rams-primary);
-    font-weight: 800;
-}
-
-
-/* NAVIGASI */
-
-.rams-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
+/* Menu navigasi */
 .rams-nav-title {
-    margin: 0 0 8px 8px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.2px;
     opacity: 0.55;
 }
 
 .rams-nav-link {
     display: flex;
-    align-items: center;
     gap: 10px;
     padding: 10px 12px;
     border-radius: 10px;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
-    font-weight: 500;
-    transition: background 0.2s, color 0.2s;
-}
-
-.rams-nav-link span {
-    width: 20px;
-    text-align: center;
 }
 
 .rams-nav-link:hover {
-    background: rgba(255, 255, 255, 0.10);
-    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .rams-nav-link.aktif {
-    background: #FFFFFF;
-    color: var(--rams-primary);
+    background: #fff;
+    color: var(--biru);
     font-weight: 700;
 }
 
-
-/* TOPBAR */
-
+/* Topbar atas */
 .rams-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
     display: flex;
     align-items: center;
     gap: 16px;
     padding: 16px 32px;
-    background: var(--rams-surface);
-    border-bottom: 1px solid var(--rams-border);
+    background: #fff;
+    border-bottom: 1px solid var(--garis);
 }
 
 .rams-topbar-title {
     flex: 1;
-    font-weight: 600;
-    color: var(--rams-muted);
-}
-
-.rams-topbar-user {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--rams-primary);
+    color: var(--abu);
 }
 
 .rams-menu-toggle {
-    display: none;
+    display: none; /* hanya muncul di layar kecil */
     padding: 6px 12px;
-    font-size: 18px;
-    border: 1px solid var(--rams-border);
+    border: 1px solid var(--garis);
     border-radius: 8px;
-    background: var(--rams-surface);
+    background: #fff;
     cursor: pointer;
 }
 
 
-/* JUDUL HALAMAN */
+/* ===== 4. KOMPONEN ===== */
 
-.rams-page-heading {
-    margin-bottom: 24px;
+/* Judul halaman */
+.rams-content h1,
+.rams-content h2,
+.rams-content h3 {
+    margin: 0;
+    color: var(--biru);
 }
 
-.rams-page-heading h1 {
-    font-size: 26px;
-    font-weight: 800;
+.rams-page-heading p,
+.rams-text-caption {
+    color: var(--abu);
 }
 
-.rams-page-heading p {
-    margin: 6px 0 0;
-    color: var(--rams-muted);
+.rams-text-caption {
+    font-size: 12.5px;
 }
 
 .rams-header-flex {
@@ -571,307 +358,181 @@ h1, h2, h3 {
     margin-bottom: 24px;
 }
 
-.rams-text-caption {
-    font-size: 12.5px;
-    color: var(--rams-muted);
-}
-
-
-/* KARTU */
-
-.rams-card {
-    background: var(--rams-surface);
-    border: 1px solid var(--rams-border);
-    border-radius: var(--rams-radius);
-    padding: 24px;
+/* Kartu putih */
+.rams-card,
+.rams-stat-card {
+    padding: 22px;
     margin-bottom: 24px;
-    box-shadow: 0 4px 16px rgba(22, 54, 95, 0.05);
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 14px;
 }
 
 .rams-card-title {
-    font-size: 18px;
-    font-weight: 700;
     margin-bottom: 16px;
+    font-size: 18px;
 }
 
-
-/* STATISTIK */
-
+/* Kartu angka statistik (4 kolom) */
 .rams-stat-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
-    margin-bottom: 24px;
 }
 
 .rams-stat-card {
-    background: var(--rams-surface);
-    border: 1px solid var(--rams-border);
-    border-left: 5px solid var(--rams-primary);
-    border-radius: var(--rams-radius);
-    padding: 18px 20px;
-    box-shadow: 0 4px 16px rgba(22, 54, 95, 0.05);
+    border-left: 5px solid var(--biru);
 }
 
 .rams-stat-card h3 {
     font-size: 13px;
-    font-weight: 600;
-    color: var(--rams-muted);
+    color: var(--abu) !important;
 }
 
 .rams-stat-card strong {
-    display: block;
-    margin-top: 8px;
     font-size: 30px;
-    font-weight: 800;
-    color: var(--rams-primary);
 }
 
-
-/* TOMBOL */
-
+/* Tombol */
 .rams-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    display: inline-block;
     padding: 10px 18px;
     border: 1px solid transparent;
     border-radius: 10px;
-    font-family: inherit;
-    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.rams-btn-sm {
-    padding: 6px 12px;
-    font-size: 12.5px;
-    border-radius: 8px;
+.rams-btn-sm      { padding: 6px 12px; font-size: 12.5px; }
+.rams-btn-primary { background: var(--biru);   color: #fff; }
+.rams-btn-accent  { background: var(--kuning); color: var(--biru); }
+.rams-btn-danger  { background: var(--merah);  color: #fff; }
+.rams-btn-outline { border-color: var(--garis); color: var(--biru); }
+
+.rams-btn:hover {
+    opacity: 0.85;
 }
 
-.rams-btn-primary {
-    background: var(--rams-primary);
-    color: #FFFFFF;
-}
-
-.rams-btn-primary:hover {
-    background: var(--rams-primary-2);
-}
-
-.rams-btn-accent {
-    background: var(--rams-accent);
-    color: var(--rams-primary);
-}
-
-.rams-btn-accent:hover {
-    background: #D97706;
-    color: #FFFFFF;
-}
-
-.rams-btn-outline {
-    background: transparent;
-    border-color: var(--rams-border);
-    color: var(--rams-primary);
-}
-
-.rams-btn-outline:hover {
-    border-color: var(--rams-primary);
-}
-
-.rams-btn-danger {
-    background: var(--rams-danger);
-    color: #FFFFFF;
-}
-
-.rams-btn-group {
+.rams-btn-group,
+.rams-filter-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-
-/* ALERT */
-
+/* Pesan peringatan */
 .rams-alert {
     display: flex;
-    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
     padding: 14px 18px;
     margin-bottom: 24px;
     border-radius: 12px;
-    border: 1px solid transparent;
 }
 
-.rams-alert-danger {
-    background: #FEF2F2;
-    border-color: #FECACA;
-    color: #991B1B;
-}
+.rams-alert-danger  { background: #FEF2F2; color: #991B1B; }
+.rams-alert-success { background: #F0FDF4; color: #166534; }
 
-.rams-alert-success {
-    background: #F0FDF4;
-    border-color: #BBF7D0;
-    color: #166534;
-}
-
-
-/* TABEL */
-
+/* Tabel */
 .rams-table-wrapper {
-    width: 100%;
     overflow-x: auto;
 }
 
 .rams-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 640px;
+}
+
+.rams-table th,
+.rams-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--garis);
 }
 
 .rams-table th {
-    padding: 12px 14px;
-    text-align: left;
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    color: var(--rams-muted);
-    background: #F8FAFC;
-    border-bottom: 1px solid var(--rams-border);
-}
-
-.rams-table td {
-    padding: 14px;
-    vertical-align: top;
-    border-bottom: 1px solid var(--rams-border);
-}
-
-.rams-table tbody tr:hover {
+    color: var(--abu);
     background: #F8FAFC;
 }
 
 .rams-empty {
-    padding: 32px 14px !important;
-    text-align: center;
-    color: var(--rams-muted);
+    text-align: center !important;
+    color: var(--abu);
 }
 
-
-/* CHIP & STATUS */
-
-.rams-chip {
+/* Label kecil (chip) & status */
+.rams-chip,
+.rams-status {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 12px;
-    font-weight: 600;
-    background: #E0E7FF;
-    color: var(--rams-primary);
-}
-
-.rams-chip-accent {
-    background: #FEF3C7;
-    color: var(--rams-warning);
-}
-
-.rams-status {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
-    background: #E2E8F0;
-    color: var(--rams-muted);
+    background: #E0E7FF;
+    color: var(--biru);
 }
 
-.rams-status.status-terkirim {
-    background: #FEF3C7;
-    color: var(--rams-warning);
-}
+.rams-chip-accent       { background: #FEF3C7; color: var(--oranye); }
+.status-terkirim        { background: #FEF3C7; color: var(--oranye); }
+.status-tolak           { background: #FEE2E2; color: var(--merah); }
+.status-terbit          { background: #DCFCE7; color: var(--hijau); }
 
-.rams-status.status-tolak {
-    background: #FEE2E2;
-    color: var(--rams-danger);
-}
-
-.rams-status.status-terbit {
-    background: #DCFCE7;
-    color: var(--rams-success);
-}
-
-
-/* FORM */
-
-.rams-form-grid {
+/* Form */
+.rams-form-grid,
+.rams-detail-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
 }
 
 .rams-form-full {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* memenuhi 2 kolom */
 }
 
-.rams-form-group label,
-.rams-filter-form label {
+.rams-content label {
     display: block;
     margin-bottom: 6px;
     font-weight: 600;
-    font-size: 13px;
 }
 
-.rams-content input[type="text"],
-.rams-content input[type="url"],
-.rams-content input[type="date"],
-.rams-content input[type="email"],
-.rams-content input[type="password"],
+.rams-content input,
 .rams-content select,
 .rams-content textarea {
     width: 100%;
     padding: 10px 12px;
     font-family: inherit;
-    font-size: 14px;
-    color: var(--rams-text);
-    background: #FFFFFF;
     border: 1px solid #CBD5E1;
     border-radius: 10px;
 }
 
-.rams-content textarea {
-    min-height: 120px;
-    resize: vertical;
+.rams-content input[type="checkbox"] {
+    width: auto;
 }
 
-.rams-content input:focus,
-.rams-content select:focus,
-.rams-content textarea:focus {
-    outline: none;
-    border-color: var(--rams-primary-2);
-    box-shadow: 0 0 0 3px rgba(36, 76, 122, 0.15);
+.rams-content select:disabled {
+    background: #F1F5F9;
+    cursor: not-allowed;
 }
 
 .rams-checkbox-row {
-    display: flex;
-    align-items: flex-start;
+    display: flex !important;
     gap: 10px;
     margin-top: 12px;
-    font-weight: 500;
-    cursor: pointer;
 }
 
-.rams-checkbox-row input {
-    margin-top: 4px;
+.rams-filter-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 20px;
 }
 
-
-/* KOTAK PANDUAN GOOGLE DRIVE */
-
+/* Kotak panduan Google Drive */
 .rams-drive-box {
     margin-top: 12px;
     padding: 16px;
@@ -882,184 +543,80 @@ h1, h2, h3 {
 
 .rams-drive-box-title {
     font-weight: 700;
-    color: var(--rams-primary);
-    margin-bottom: 8px;
 }
 
-.rams-drive-guide {
-    margin: 0;
-    padding-left: 20px;
-    color: var(--rams-muted);
-}
-
-
-/* FILTER */
-
-.rams-filter-form {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr auto;
-    gap: 14px;
-    align-items: end;
-    margin-bottom: 20px;
-}
-
-.rams-filter-actions {
-    display: flex;
-    gap: 8px;
-}
-
-
-/* DETAIL PENGAJUAN */
-
-.rams-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.rams-detail-item {
+/* Detail & riwayat */
+.rams-detail-item,
+.rams-timeline-item {
     padding: 14px;
+    margin-bottom: 12px;
     border-radius: 10px;
     background: #F8FAFC;
 }
 
+.rams-timeline-item          { border-left: 4px solid var(--garis); }
+.rams-timeline-item.is-terbit { border-left-color: var(--hijau); }
+.rams-timeline-item.is-tolak  { border-left-color: var(--merah); }
 
-/* TIMELINE RIWAYAT */
-
-.rams-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.rams-timeline-item {
-    padding: 14px 16px;
-    border-left: 4px solid var(--rams-border);
-    border-radius: 0 10px 10px 0;
-    background: #F8FAFC;
-}
-
-.rams-timeline-item.is-terbit {
-    border-left-color: var(--rams-success);
-}
-
-.rams-timeline-item.is-tolak {
-    border-left-color: var(--rams-danger);
-}
-
-
-/* HALAMAN PUBLIK */
-
+/* Halaman publik (beranda) */
 .rams-public-hero {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 24px;
     padding: 32px;
     margin-bottom: 24px;
     border-radius: 18px;
-    background: linear-gradient(135deg, #16365F, #244C7A);
-    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--biru), var(--biru-muda));
+    color: #fff;
 }
 
-.rams-public-hero h1 {
-    color: #FFFFFF;
-    font-size: 26px;
-}
-
-.rams-public-hero p {
-    margin: 8px 0 0;
-    opacity: 0.85;
+.rams-content .rams-public-hero h1 {
+    color: #fff;
 }
 
 .rams-public-count {
-    flex-shrink: 0;
-    min-width: 180px;
     padding: 18px 22px;
     text-align: center;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.12);
 }
 
-.rams-public-count span,
-.rams-public-count small {
-    display: block;
-    font-size: 12px;
-    opacity: 0.8;
-}
-
 .rams-public-count strong {
     display: block;
     font-size: 34px;
-    font-weight: 800;
 }
 
 .rams-public-table-heading {
     display: flex;
-    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-}
-
-.rams-public-link {
-    font-weight: 600;
 }
 
 
-/* RESPONSIF */
+/* ===== 5. RESPONSIF ===== */
 
-@media (max-width: 1100px) {
-    .rams-stat-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .rams-filter-form {
-        grid-template-columns: 1fr 1fr !important;
-    }
-}
-
+/* Tablet & HP: sidebar disembunyikan, dibuka lewat tombol ☰ */
 @media (max-width: 992px) {
-    .rams-sidebar {
-        transform: translateX(-100%);
-        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.15);
-    }
-
-    .rams-sidebar.is-open {
-        transform: translateX(0);
-    }
-
-    .rams-main-wrapper {
-        margin-left: 0;
-    }
-
-    .rams-menu-toggle {
-        display: inline-block;
-    }
-
-    .rams-content {
-        padding: 20px;
-    }
-
-    .rams-topbar {
-        padding: 14px 20px;
-    }
+    .rams-sidebar           { transform: translateX(-100%); }
+    .rams-sidebar.is-open   { transform: translateX(0); }
+    .rams-main-wrapper      { margin-left: 0; }
+    .rams-menu-toggle       { display: inline-block; }
+    .rams-stat-grid         { grid-template-columns: 1fr 1fr; }
+    .rams-filter-form       { grid-template-columns: 1fr 1fr !important; }
 }
 
-@media (max-width: 640px) {
+/* HP: semua jadi 1 kolom */
+@media (max-width: 760px) {
+    .rams-auth-shell,
     .rams-stat-grid,
     .rams-form-grid,
     .rams-detail-grid,
-    .rams-filter-form {
-        grid-template-columns: 1fr !important;
-    }
+    .rams-filter-form       { grid-template-columns: 1fr !important; }
 
-    .rams-public-hero {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+    .rams-auth-footer,
+    .rams-topbar-title      { display: none; }
 
-    .rams-topbar-title {
-        display: none;
-    }
+    .rams-public-hero       { flex-direction: column; align-items: flex-start; }
+    .rams-content           { padding: 20px; }
 }
