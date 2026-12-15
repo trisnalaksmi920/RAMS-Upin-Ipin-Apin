@@ -9,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
 if (!isset($_SESSION['id_pengguna'])) {
 
     // Jika belum login, kembali ke halaman login
-    header("Location: ../masuk.php");
+    header("Location: /rams/masuk.php");
     exit;
 }
 

@@ -77,9 +77,7 @@ $data = media_ambil_semua($koneksi, "
 $ada_filter = $cari !== '' || $status !== '' || $kategori !== '' || $tingkat !== '' || $dari !== '' || $sampai !== '';
 
 require_once __DIR__ . '/../komponen/kepala.php';
-?>
-<link rel="stylesheet" href="<?php echo RAMS_BASE_URL; ?>/aset/css/media.css">
-<?php require_once __DIR__ . '/../komponen/navigasi.php'; ?>
+require_once __DIR__ . '/../komponen/navigasi.php'; ?>
 
 <div class="rams-page-heading">
     <h1>Daftar Pengajuan</h1>

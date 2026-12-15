@@ -117,9 +117,7 @@ $isian = $_SESSION['isian_media'] ?? [];
 unset($_SESSION['galat_media'], $_SESSION['isian_media']);
 
 require_once __DIR__ . '/../komponen/kepala.php';
-?>
-<link rel="stylesheet" href="<?php echo RAMS_BASE_URL; ?>/aset/css/media.css">
-<?php require_once __DIR__ . '/../komponen/navigasi.php'; ?>
+require_once __DIR__ . '/../komponen/navigasi.php'; ?>
 
 <div class="rams-page-heading">
     <h1>Manajemen Pengguna</h1>

@@ -2,7 +2,8 @@
 session_start();
 
 $pesan = $_SESSION['pesan_login'] ?? '';
-unset($_SESSION['pesan_login']);
+$sukses = $_SESSION['pesan_sukses_login'] ?? '';
+unset($_SESSION['pesan_login'], $_SESSION['pesan_sukses_login']);
 ?>
 
 <!DOCTYPE html>
@@ -14,7 +15,10 @@ unset($_SESSION['pesan_login']);
     <title>Login | RAMS</title>
 
     <!-- Menghubungkan CSS Global -->
-    <link rel="stylesheet" href="aset/css/gaya.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="aset/css/gaya.css?v=2">
 </head>
 
 <body class="rams-auth-body">
@@ -77,6 +81,10 @@ unset($_SESSION['pesan_login']);
                 <?php endif; ?>
 
 
+                <?php if ($sukses !== ''): ?>
+                    <div class="rams-auth-alert sukses"><?php echo htmlspecialchars($sukses); ?></div>
+                <?php endif; ?>
+
                 <form action="autentikasi.php" method="POST">
 
                     <div class="rams-auth-form-group">
@@ -105,6 +113,9 @@ unset($_SESSION['pesan_login']);
                     </div>
 
 
+                    <label class="rams-auth-show-password">
+                        <input type="checkbox" data-show-password> Tampilkan kata sandi
+                    </label>
                     <button type="submit" class="rams-auth-button">
                         Masuk ke Akun
                     </button>
@@ -127,5 +138,6 @@ unset($_SESSION['pesan_login']);
 
     </div>
 
+<script src="aset/js/skrip.js?v=2"></script>
 </body>
 </html>

@@ -86,9 +86,7 @@ $judul_halaman = 'Pemeriksaan Pengajuan';
 $menu_aktif = 'pengajuan';
 
 require_once __DIR__ . '/../komponen/kepala.php';
-?>
-<link rel="stylesheet" href="<?php echo RAMS_BASE_URL; ?>/aset/css/media.css">
-<?php require_once __DIR__ . '/../komponen/navigasi.php'; ?>
+require_once __DIR__ . '/../komponen/navigasi.php'; ?>
 
 <a class="media-kembali" href="<?php echo media_url('media/pengajuan.php'); ?>">
     <?php echo media_ikon('kembali', 16); ?> Kembali ke Daftar Pengajuan

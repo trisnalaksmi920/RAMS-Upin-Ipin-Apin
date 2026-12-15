@@ -78,21 +78,49 @@ include __DIR__ . '/../komponen/navigasi.php';
 <?php endif; ?>
 
 <div class="rams-stat-grid">
-    <div class="rams-stat-card" style="border-left-color: #16365F;">
-        <h3>Total Pengajuan</h3>
-        <strong><?php echo $total_semua; ?></strong>
+    <div class="rams-stat-card stat-total">
+        <span class="rams-stat-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5z M2 12l10 5 10-5 M2 17l10 5 10-5"/>
+            </svg>
+        </span>
+        <div class="rams-stat-info">
+            <h3>Total Pengajuan</h3>
+            <strong><?php echo $total_semua; ?></strong>
+        </div>
     </div>
-    <div class="rams-stat-card" style="border-left-color: #A16207;">
-        <h3>Terkirim (Menunggu)</h3>
-        <strong style="color:#A16207;"><?php echo $total_terkirim; ?></strong>
+    <div class="rams-stat-card stat-terkirim">
+        <span class="rams-stat-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2 9 15 M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+        </span>
+        <div class="rams-stat-info">
+            <h3>Terkirim (Menunggu)</h3>
+            <strong><?php echo $total_terkirim; ?></strong>
+        </div>
     </div>
-    <div class="rams-stat-card" style="border-left-color: #DC2626;">
-        <h3>Perlu Perbaikan (Ditolak)</h3>
-        <strong style="color:#DC2626;"><?php echo $total_tolak; ?></strong>
+    <div class="rams-stat-card stat-tolak">
+        <span class="rams-stat-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6l12 12 M18 6 6 18"/>
+            </svg>
+        </span>
+        <div class="rams-stat-info">
+            <h3>Perlu Perbaikan (Ditolak)</h3>
+            <strong><?php echo $total_tolak; ?></strong>
+        </div>
     </div>
-    <div class="rams-stat-card" style="border-left-color: #16834A;">
-        <h3>Sudah Terbit</h3>
-        <strong style="color:#16834A;"><?php echo $total_terbit; ?></strong>
+    <div class="rams-stat-card stat-terbit">
+        <span class="rams-stat-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12l4 4L19 6"/>
+            </svg>
+        </span>
+        <div class="rams-stat-info">
+            <h3>Sudah Terbit</h3>
+            <strong><?php echo $total_terbit; ?></strong>
+        </div>
     </div>
 </div>
 

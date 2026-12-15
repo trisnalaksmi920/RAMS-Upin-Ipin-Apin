@@ -1,17 +1,4 @@
 <?php
-/**
- * =====================================
- * RAMS - AKSI: TOLAK PENGAJUAN (TIM MEDIA)
- * =====================================
- * Syarat (semua divalidasi di server):
- *  - Peran Tim Media (cek_media.php) dan metode POST + token CSRF.
- *  - Tautan bukti sudah dibuka lewat tombol "Buka & Periksa Tautan Bukti",
- *    hasil pemeriksaan akses dipilih, dan konfirmasi dicentang.
- *  - Minimal satu alasan penolakan; catatan wajib jika memilih "Alasan lainnya".
- *  - Status pengajuan masih "terkirim" (dicek ulang di dalam transaksi).
- * Hasil: satu baris baru di riwayat_verifikasi (riwayat lama tidak dihapus)
- *        dan status pengajuan menjadi "tolak".
- */
 
 require_once __DIR__ . '/../pemeriksaan/cek_media.php';
 require_once __DIR__ . '/../konfigurasi/basis_data.php';

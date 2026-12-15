@@ -110,7 +110,7 @@ include __DIR__ . '/../komponen/navigasi.php';
                 <input type="password" id="konfirmasi_sandi" name="konfirmasi_sandi" required minlength="6">
             </div>
         </div>
-        <button type="submit" class="rams-btn rams-btn-primary">Simpan Kata Sandi Baru</button>
+        <button type="submit" class="rams-btn rams-btn-primary" style="margin-top:16px">Simpan Kata Sandi Baru</button>
     </form>
 </div>
 
