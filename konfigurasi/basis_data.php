@@ -1,4 +1,10 @@
 <?php
+// Alamat folder aplikasi di localhost.
+if (!defined('RAMS_BASE_URL')) {
+    define('RAMS_BASE_URL', '/rams');
+}
+date_default_timezone_set('Asia/Makassar');
+
 // Pengaturan koneksi database
 $host = "localhost";
 $username = "root";
