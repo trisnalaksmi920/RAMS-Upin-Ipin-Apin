@@ -1,4 +1,12 @@
 <?php
+session_start();
+
+function gagal_daftar($pesan) {
+    $_SESSION['pesan_daftar'] = $pesan;
+    header('Location: daftar.php');
+    exit;
+}
+
 
 // Menghubungkan ke database
 require_once __DIR__ . '/konfigurasi/basis_data.php';
@@ -17,12 +25,16 @@ $password = $_POST['kata_sandi'] ?? '';
 
 // Memeriksa kelengkapan data
 if ($nama == "" || $nim == "" || $email == "" || $password == "") {
-    die("Semua data wajib diisi.");
+    gagal_daftar("Semua data wajib diisi.");
 }
 
 // Memeriksa format email
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    die("Format email tidak valid.");
+    gagal_daftar("Format email tidak valid.");
+}
+
+if (strlen($password) < 6 || strlen($nama) > 150 || strlen($nim) > 30 || strlen($email) > 150) {
+    gagal_daftar("Panjang data tidak valid. Password minimal 6 karakter.");
 }
 
 // Memeriksa NIM dan email apakah sudah terdaftar
@@ -38,7 +50,7 @@ mysqli_stmt_store_result($cek);
 
 if (mysqli_stmt_num_rows($cek) > 0) {
     mysqli_stmt_close($cek);
-    die("NIM atau email sudah terdaftar.");
+    gagal_daftar("NIM atau email sudah terdaftar.");
 }
 
 mysqli_stmt_close($cek);
@@ -63,13 +75,14 @@ mysqli_stmt_bind_param(
     $password_hash
 );
 
-if (mysqli_stmt_execute($query)) {
-    echo "Registrasi berhasil!<br>";
-    echo "Akun mahasiswa berhasil dibuat.<br>";
-    echo "<a href='masuk.php'>Silakan Login</a>";
-} else {
-    echo "Registrasi gagal. Silakan coba lagi.";
+try {
+    mysqli_stmt_execute($query);
+} catch (mysqli_sql_exception $e) {
+    gagal_daftar("Registrasi gagal. Pastikan NIM dan email belum terdaftar.");
 }
+$_SESSION['pesan_sukses_login'] = 'Registrasi berhasil. Silakan masuk.';
+header('Location: masuk.php');
+exit;
 
 mysqli_stmt_close($query);
 mysqli_close($koneksi);

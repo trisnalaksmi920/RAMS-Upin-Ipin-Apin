@@ -102,7 +102,7 @@ include __DIR__ . '/../komponen/navigasi.php';
 <?php endif; ?>
 
 <div class="rams-card">
-    <form method="GET" action="" class="rams-filter-form" style="grid-template-columns: 2fr 1fr 1fr auto;">
+    <form method="GET" action="" class="rams-filter-form rams-filter-ringkas">
         <div class="rams-form-group">
             <label for="q">Cari Judul / Kegiatan / Capaian</label>
             <input type="text" id="q" name="q" value="<?php echo rams_esc($q); ?>" placeholder="Contoh: Gemastik, Juara I, UI/UX...">

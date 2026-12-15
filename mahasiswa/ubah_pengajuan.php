@@ -185,7 +185,7 @@ include __DIR__ . '/../komponen/navigasi.php';
             <div class="rams-form-group rams-form-full">
                 <label for="tautan_bukti">Tautan Bukti Pendukung (URL Google Drive — Tanpa Upload File)</label>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <input type="url" id="tautan_bukti" name="tautan_bukti" maxlength="500" style="flex:1; min-width:240px;"
+                    <input type="url" id="tautan_bukti" name="tautan_bukti" maxlength="500" style="flex:1; min-width:0;"
                            value="<?php echo rams_esc($form_data['tautan_bukti'] ?? ''); ?>"
                            placeholder="https://drive.google.com/drive/folders/...">
                     <a id="btnUjiLink" href="#" target="_blank" rel="noopener noreferrer"

@@ -46,7 +46,7 @@ if (!function_exists('rams_label_status')) {
     function rams_label_status(string $status): string {
         $map = [
             'terkirim' => 'Terkirim',
-            'tolak'    => 'Ditolak',
+            'tolak'    => 'Tolak',
             'terbit'   => 'Terbit'
         ];
         return $map[$status] ?? ucfirst($status);

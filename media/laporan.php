@@ -103,9 +103,7 @@ function media_sel_rekap(array $r): string
 }
 
 require_once __DIR__ . '/../komponen/kepala.php';
-?>
-<link rel="stylesheet" href="<?php echo RAMS_BASE_URL; ?>/aset/css/media.css">
-<?php require_once __DIR__ . '/../komponen/navigasi.php'; ?>
+require_once __DIR__ . '/../komponen/navigasi.php'; ?>
 
 <div class="rams-page-heading">
     <h1>Laporan &amp; Rekapitulasi</h1>

@@ -1,7 +1,7 @@
 /* =====================================
    RAMS - TAMBAHAN TAMPILAN MODUL TIM MEDIA
    Dimuat hanya oleh halaman media/.
-   Memakai variabel global dari gaya.css (--rams-*), tidak mengubah class global.
+   Memakai variabel global dari gaya.css (warna dan radius), tidak mengubah class global.
    ===================================== */
 
 
@@ -19,12 +19,12 @@
     align-items: center;
     gap: 16px;
     padding: 20px;
-    background: var(--rams-white);
-    border: 1px solid var(--rams-border);
-    border-left: 4px solid var(--media-warna, var(--rams-primary));
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-left: 4px solid var(--media-warna, var(--biru));
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
-    color: var(--rams-text);
+    color: var(--teks);
     transition: transform .15s, box-shadow .15s;
 }
 
@@ -40,8 +40,8 @@ a.media-stat:hover {
     display: grid;
     place-items: center;
     border-radius: var(--radius-lg);
-    background: var(--media-warna, var(--rams-primary));
-    color: var(--rams-white);
+    background: var(--media-warna, var(--biru));
+    color: var(--putih);
 }
 
 .media-stat-label {
@@ -57,10 +57,10 @@ a.media-stat:hover {
     line-height: 1.1;
 }
 
-.media-stat-total    { --media-warna: var(--rams-info); }
+.media-stat-total    { --media-warna: var(--info); }
 .media-stat-terkirim { --media-warna: #E9A916; }
-.media-stat-tolak    { --media-warna: var(--rams-danger); }
-.media-stat-terbit   { --media-warna: var(--rams-success); }
+.media-stat-tolak    { --media-warna: var(--merah); }
+.media-stat-terbit   { --media-warna: var(--hijau); }
 
 
 /* 2. KEPALA KARTU (judul + tombol) */
@@ -77,28 +77,28 @@ a.media-stat:hover {
 .media-kepala-kartu h2 {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 18px;
+    gap: 8px;
+    font-size: 16px;
     font-weight: 800;
     margin: 0;
 }
 
 .media-kepala-kartu p {
     font-size: 12px;
-    color: var(--rams-muted);
-    margin-top: 2px;
+    color: var(--abu);
+    margin-top: 4px;
 }
 
 .media-btn-kecil {
-    padding: 7px 12px;
+    padding: 8px 12px;
     font-size: 12px;
     border-radius: var(--radius-sm);
     white-space: nowrap;
 }
 
 .media-btn-lihat {
-    background: var(--rams-info);
-    color: var(--rams-white);
+    background: var(--info);
+    color: var(--putih);
 }
 
 .media-btn-lihat:hover {
@@ -114,9 +114,9 @@ a.media-stat:hover {
 
 .media-tabel .media-kecil {
     display: block;
-    font-size: 11px;
-    color: var(--rams-muted);
-    margin-top: 2px;
+    font-size: 12px;
+    color: var(--abu);
+    margin-top: 4px;
 }
 
 .media-tabel .media-nowrap {
@@ -125,15 +125,15 @@ a.media-stat:hover {
 
 .media-sub {
     display: block;
-    font-size: 11px;
-    color: var(--rams-muted);
-    margin-top: 2px;
+    font-size: 12px;
+    color: var(--abu);
+    margin-top: 4px;
 }
 
 .media-kosong {
     text-align: center;
     padding: 32px 12px;
-    color: var(--rams-muted);
+    color: var(--abu);
     font-size: 13px;
 }
 
@@ -143,7 +143,7 @@ a.media-stat:hover {
 .media-dua-kolom {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 20px;
+    gap: 16px;
 }
 
 .media-dua-kolom > .rams-card {
@@ -161,8 +161,8 @@ a.media-stat:hover {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 11px 0;
-    border-bottom: 1px solid var(--rams-border);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--garis);
     font-size: 13px;
 }
 
@@ -171,12 +171,12 @@ a.media-stat:hover {
 }
 
 .media-daftar a {
-    color: var(--rams-text);
+    color: var(--teks);
     font-weight: 700;
 }
 
 .media-daftar a:hover {
-    color: var(--rams-primary);
+    color: var(--biru);
     text-decoration: underline;
 }
 
@@ -185,15 +185,15 @@ a.media-stat:hover {
     padding: 3px 9px;
     border-radius: var(--radius-sm);
     background: #F1F4F8;
-    color: var(--rams-text);
-    font-size: 11px;
+    color: var(--teks);
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
 }
 
 .media-chip-peringatan {
-    background: var(--rams-warning-bg);
-    color: var(--rams-warning);
+    background: var(--peringatan-bg);
+    color: var(--oranye);
 }
 
 
@@ -203,9 +203,9 @@ a.media-stat:hover {
     display: grid;
     grid-template-columns: 110px 1fr 30px;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-size: 13px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .media-batang-jalur {
@@ -219,7 +219,7 @@ a.media-stat:hover {
     display: block;
     height: 100%;
     border-radius: var(--radius-full);
-    background: var(--rams-primary);
+    background: var(--biru);
 }
 
 .media-batang b {
@@ -238,14 +238,14 @@ a.media-stat:hover {
     border: 1px solid transparent;
 }
 
-.media-pesan-sukses { background: var(--rams-success-bg); color: var(--rams-success); border-color: #BBF7D0; }
-.media-pesan-gagal  { background: var(--rams-danger-bg);  color: var(--rams-danger);  border-color: #FECACA; }
-.media-pesan-info   { background: var(--rams-info-bg);    color: var(--rams-info);    border-color: #BFDBFE; }
+.media-pesan-sukses { background: var(--sukses-bg); color: var(--hijau); border-color: #BBF7D0; }
+.media-pesan-gagal  { background: var(--bahaya-bg);  color: var(--merah);  border-color: #FECACA; }
+.media-pesan-info   { background: var(--info-bg);    color: var(--info);    border-color: #BFDBFE; }
 
 
 /* 7. RESPONSIF */
 
-@media (max-width: 1100px) {
+@media (max-width: 1250px) {
     .media-stat-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -268,23 +268,21 @@ a.media-stat:hover {
     }
     .media-tabel tr {
         padding: 12px 0;
-        border-bottom: 1px solid var(--rams-border);
+        border-bottom: 1px solid var(--garis);
     }
     .media-tabel td {
         border: 0;
         padding: 4px 0;
-        display: grid;
-        grid-template-columns: 120px 1fr;
-        gap: 8px;
+        display: block;
     }
-    .media-tabel td > * {
-        justify-self: start;
-    }
+    
     .media-tabel td::before {
         content: attr(data-label);
-        font-size: 11px;
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
         font-weight: 700;
-        color: var(--rams-muted);
+        color: var(--abu);
     }
     .media-tabel tr:hover td {
         background: transparent;
@@ -293,11 +291,11 @@ a.media-stat:hover {
 
 @media (max-width: 576px) {
     .media-stat-grid {
-        gap: 10px;
+        gap: 8px;
     }
     .media-stat {
         padding: 14px 12px;
-        gap: 10px;
+        gap: 8px;
     }
     .media-stat-ikon {
         width: 38px;
@@ -323,7 +321,7 @@ a.media-stat:hover {
 
 .media-filter {
     display: grid;
-    grid-template-columns: 2fr repeat(5, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     align-items: end;
 }
@@ -360,18 +358,18 @@ section > .media-filter-ringkas {
     height: 36px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--rams-border);
+    border: 1px solid var(--garis);
     border-radius: var(--radius-md);
     font-size: 13px;
     font-weight: 700;
-    color: var(--rams-text);
+    color: var(--teks);
 }
 
 .media-paginasi a.aktif,
 .media-paginasi a:hover {
-    background: var(--rams-primary);
-    border-color: var(--rams-primary);
-    color: var(--rams-white);
+    background: var(--biru);
+    border-color: var(--biru);
+    color: var(--putih);
 }
 
 
@@ -383,14 +381,14 @@ section > .media-filter-ringkas {
     gap: 6px;
     font-size: 13px;
     font-weight: 700;
-    color: var(--rams-primary);
+    color: var(--biru);
     margin-bottom: 12px;
 }
 
 .media-detail {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 20px;
+    gap: 16px;
     align-items: start;
 }
 
@@ -410,9 +408,9 @@ section > .media-filter-ringkas {
 .media-data {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px 20px;
+    gap: 16px;
     padding-top: 16px;
-    border-top: 1px solid var(--rams-border);
+    border-top: 1px solid var(--garis);
 }
 
 .media-data-satu {
@@ -421,16 +419,16 @@ section > .media-filter-ringkas {
 }
 
 .media-data dt {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    color: var(--rams-muted);
+    color: var(--abu);
     text-transform: uppercase;
     letter-spacing: .04em;
 }
 
 .media-data dd {
-    margin: 3px 0 0;
-    font-size: 14px;
+    margin: 4px 0 0;
+    font-size: 15px;
 }
 
 .media-penuh {
@@ -441,15 +439,15 @@ section > .media-filter-ringkas {
     font-size: 13px;
     word-break: break-all;
     background: #F8FAFC;
-    border: 1px solid var(--rams-border);
+    border: 1px solid var(--garis);
     border-radius: var(--radius-md);
-    padding: 10px 12px;
+    padding: 12px;
     margin-bottom: 12px;
 }
 
 .media-chip-ok {
-    background: var(--rams-success-bg);
-    color: var(--rams-success);
+    background: var(--sukses-bg);
+    color: var(--hijau);
 }
 
 .media-orang {
@@ -471,7 +469,7 @@ section > .media-filter-ringkas {
     align-items: center;
     gap: 4px;
     font-weight: 700;
-    color: var(--rams-info);
+    color: var(--info);
 }
 
 /* Linimasa riwayat verifikasi */
@@ -495,8 +493,8 @@ section > .media-filter-ringkas {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--rams-muted);
-    box-shadow: 0 0 0 3px var(--rams-white), 0 0 0 4px var(--rams-border);
+    background: var(--abu);
+    box-shadow: 0 0 0 3px var(--putih), 0 0 0 4px var(--garis);
 }
 
 .media-linimasa li::after {
@@ -506,22 +504,22 @@ section > .media-filter-ringkas {
     top: 18px;
     bottom: 0;
     width: 2px;
-    background: var(--rams-border);
+    background: var(--garis);
 }
 
 .media-linimasa li:last-child::after {
     display: none;
 }
 
-.media-lini-tolak::before { background: var(--rams-danger) !important; }
-.media-lini-terbit::before { background: var(--rams-success) !important; }
+.media-lini-tolak::before { background: var(--merah) !important; }
+.media-lini-terbit::before { background: var(--hijau) !important; }
 .media-lini-menunggu::before { background: #E9A916 !important; }
 
 .media-catatan {
     margin-top: 8px;
-    padding: 10px 12px;
+    padding: 12px;
     background: #F8FAFC;
-    border: 1px solid var(--rams-border);
+    border: 1px solid var(--garis);
     border-radius: var(--radius-md);
     font-size: 12px;
 }
@@ -541,7 +539,7 @@ section > .media-filter-ringkas {
 }
 
 .media-langkah li.selesai {
-    color: var(--rams-success);
+    color: var(--hijau);
     font-weight: 700;
 }
 
@@ -572,35 +570,35 @@ section > .media-filter-ringkas {
 
 .media-pilihan input {
     width: auto !important;
-    margin-top: 2px;
-    accent-color: var(--rams-primary);
+    margin-top: 4px;
+    accent-color: var(--biru);
 }
 
 .media-konfirmasi {
-    padding: 10px 12px;
-    border: 1px solid var(--rams-border);
+    padding: 12px;
+    border: 1px solid var(--garis);
     border-radius: var(--radius-md);
     background: #F8FAFC;
     margin-bottom: 16px !important;
 }
 
 .media-bagian {
-    border-top: 1px solid var(--rams-border);
+    border-top: 1px solid var(--garis);
     padding-top: 16px;
     margin-top: 16px;
 }
 
 .media-bagian h3 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     margin-bottom: 12px;
 }
 
-.media-bagian-tolak h3 { color: var(--rams-danger); }
-.media-bagian-terbit h3 { color: var(--rams-success); }
+.media-bagian-tolak h3 { color: var(--merah); }
+.media-bagian-terbit h3 { color: var(--hijau); }
 
 .media-wajib {
-    color: var(--rams-danger);
+    color: var(--merah);
 }
 
 .media-penuh-lebar {
@@ -608,8 +606,8 @@ section > .media-filter-ringkas {
 }
 
 .media-btn-sukses {
-    background: var(--rams-success);
-    color: var(--rams-white);
+    background: var(--hijau);
+    color: var(--putih);
 }
 
 .media-btn-sukses:hover,
@@ -722,3 +720,20 @@ section > .media-filter-ringkas {
 .media-tabel .rams-status {
     white-space: nowrap;
 }
+
+/* Jaga teks, filter, dan kartu agar tidak saling berhimpitan. */
+.media-stat { text-decoration: none; min-width: 0; }
+.media-stat-label { font-size: 13px; }
+.media-stat-terkirim .media-stat-ikon { color: var(--teks); background: var(--kuning); }
+.media-kepala-kartu p { margin: 4px 0 0; }
+.media-data > div, .media-detail > *, .media-filter > * { min-width: 0; }
+.media-data dd { overflow-wrap: anywhere; }
+.media-form-keputusan .rams-form-group { margin-bottom: 16px; }
+.media-tabel td { overflow-wrap: anywhere; }
+.media-filter .media-filter-aksi { align-self: end; }
+@media (max-width: 576px) {
+    .media-stat-grid { grid-template-columns: 1fr; }
+    .media-filter .media-filter-cari, .media-filter-aksi { grid-column: auto; }
+}
+
+@media (min-width: 761px) { .media-tabel { min-width: 620px; } }

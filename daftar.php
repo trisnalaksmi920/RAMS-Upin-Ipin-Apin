@@ -1,3 +1,8 @@
+<?php
+session_start();
+$pesan = $_SESSION['pesan_daftar'] ?? '';
+unset($_SESSION['pesan_daftar']);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,7 +12,10 @@
     <title>Registrasi | RAMS</title>
 
     <!-- Menghubungkan CSS Global -->
-    <link rel="stylesheet" href="aset/css/gaya.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="aset/css/gaya.css?v=2">
 </head>
 
 <body class="rams-auth-body">
@@ -61,6 +69,10 @@
                 </div>
 
 
+                <?php if ($pesan !== ''): ?>
+                    <div class="rams-auth-alert"><?php echo htmlspecialchars($pesan); ?></div>
+                <?php endif; ?>
+
                 <form action="proses_daftar.php" method="POST">
 
                     <div class="rams-auth-form-group">
@@ -112,12 +124,16 @@
                             type="password"
                             id="kata_sandi"
                             name="kata_sandi"
+                            minlength="6"
                             placeholder="Buat password"
                             required
                         >
                     </div>
 
 
+                    <label class="rams-auth-show-password">
+                        <input type="checkbox" data-show-password> Tampilkan kata sandi
+                    </label>
                     <button type="submit" class="rams-auth-button">
                         Daftar Sekarang
                     </button>
@@ -140,5 +156,6 @@
 
     </div>
 
+<script src="aset/js/skrip.js?v=2"></script>
 </body>
 </html>
